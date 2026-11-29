@@ -1,0 +1,7 @@
+node_modules/
+*.log
+.preview/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

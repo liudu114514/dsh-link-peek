@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Hover to open",
+    "description": "Hover a link or file path in chat to show an inline pill: Open sends a file to its default app or a URL to the default browser, Reveal selects it in Explorer. Executables ask for confirmation before they run."
+  }
+}

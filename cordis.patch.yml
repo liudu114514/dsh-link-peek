@@ -1,0 +1,11 @@
+# dsh-link-peek — bundle patch: insert the hover-to-open plugin into the profile.
+- insert:
+    - id: link-peek
+      name: 'dsh-link-peek'
+      config:
+        # Guard for executables. Paths in a chat message can come from model output,
+        # so one prompt injection could turn a click into "run any program".
+        #   true  = executable extensions (exe/cmd/bat/ps1/lnk/msi…) first return needConfirm;
+        #           the pill turns into "Run?" and only the second click starts them (default)
+        #   false = open them directly, one click
+        confirmExec: true

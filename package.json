@@ -1,0 +1,58 @@
+{
+  "name": "dsh-link-peek",
+  "version": "1.0.0",
+  "description": "Hover a link or a file path in DeepSeek Harness chat to get an inline pill that opens it with the system default app or reveals it in Explorer. Executables ask for confirmation first by default.",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "dsh-bundle",
+    "deepseek-harness",
+    "hover",
+    "open-external",
+    "file-path",
+    "explorer",
+    "reveal",
+    "windows"
+  ],
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "test",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "README.en.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "icon": "icon.svg",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.2-rc.5"
+  },
+  "scripts": {
+    "test": "node test/resolve.test.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/liudu114514/dsh-link-peek.git"
+  },
+  "homepage": "https://github.com/liudu114514/dsh-link-peek#readme",
+  "bugs": {
+    "url": "https://github.com/liudu114514/dsh-link-peek/issues"
+  },
+  "author": "liudu114514",
+  "license": "MIT"
+}
