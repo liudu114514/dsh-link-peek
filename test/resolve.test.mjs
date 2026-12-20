@@ -27,6 +27,9 @@ check('剥掉 #L 行号', () => assert.equal(normalizeRaw('tools/film/film.py#L2
 check('剥掉 #L 行号区间', () => assert.equal(normalizeRaw('tools/film/film.py#L24-L30'), 'tools/film/film.py'))
 check('剥掉冒号行号', () => assert.equal(normalizeRaw('D:\\a.txt:12'), 'D:\\a.txt'))
 check('盘符不被误剥', () => assert.equal(normalizeRaw('D:\\x\\y.txt'), 'D:\\x\\y.txt'))
+check('剥掉 Windows 盘符前由浏览器补的前导斜杠', () => assert.equal(normalizeRaw('/D:/x/y.txt'), 'D:/x/y.txt'))
+check('前导斜杠 + 反斜杠盘符也归一', () => assert.equal(normalizeRaw('/D:\\x\\y.txt'), 'D:\\x\\y.txt'))
+check('POSIX 绝对路径保持不变', () => assert.equal(normalizeRaw('/home/u/a.txt'), '/home/u/a.txt'))
 check('剥掉中文尾标点', () => assert.equal(normalizeRaw('a/b.txt，'), 'a/b.txt'))
 check('控制字符整条拒绝', () => assert.equal(normalizeRaw('a\u0001b.txt'), ''))
 check('超长拒绝', () => assert.equal(normalizeRaw('a'.repeat(5000)), ''))
@@ -37,6 +40,12 @@ check('绝对路径命中', () => {
   // 用当前 node 可执行文件当靶子：任何机器上都真实存在，且不依赖目录结构
   assert.equal(resolveLocal(process.execPath), path.resolve(process.execPath))
 })
+if (process.platform === 'win32') {
+  check('浏览器形式 /D:/... 的绝对路径命中', () => {
+    const browserHref = '/' + process.execPath.replace(/\\/g, '/')
+    assert.equal(resolveLocal(browserHref), path.resolve(process.execPath))
+  })
+}
 check('相对路径按根解析', () => {
   const probe = path.join(os.homedir(), '.dsh-link-peek-selftest-' + process.pid + '.txt')
   fs.writeFileSync(probe, 'probe')
