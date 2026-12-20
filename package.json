@@ -1,6 +1,6 @@
 {
   "name": "dsh-link-peek",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Hover a link or a file path in DeepSeek Harness chat to get an inline pill that opens it with the system default app or reveals it in Explorer. Executables ask for confirmation first by default.",
   "keywords": [
     "dsh",
